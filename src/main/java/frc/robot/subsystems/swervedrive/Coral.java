@@ -5,10 +5,12 @@
 package frc.robot.subsystems.swervedrive;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.ControlRequest;
 import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Coral extends SubsystemBase {
@@ -39,17 +41,20 @@ public class Coral extends SubsystemBase {
 
   
   public void setLeftMotorVoltage(Double voltage) {
-    
+    leftCoral.setVoltage(voltage);
   }
   
 
   public void setRightMotorVoltage(Double voltage) {
-
+    rightCoral.setVoltage(voltage);
   }
 
 
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
+
+    // Smart Dashboard
+    SmartDashboard.putBoolean("isCoralInBot", false); // Double check if this is it???
   }
 }
