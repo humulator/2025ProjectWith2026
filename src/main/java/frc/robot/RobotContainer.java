@@ -33,7 +33,9 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.commands.swervedrive.drivebase.goToL1;
 import frc.robot.subsystems.swervedrive.EdittedController;
+import frc.robot.subsystems.swervedrive.Elevator;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem.swervePosition;
 import frc.robot.subsystems.swervedrive.EdittedController.driveSpeedState;
@@ -41,6 +43,7 @@ import frc.robot.subsystems.swervedrive.EdittedController.driveSpeedState;
 import static edu.wpi.first.units.Units.Degrees;
 
 import java.io.File;
+import java.lang.annotation.ElementType;
 import java.util.Set;
 
 import swervelib.SwerveInputStream;
@@ -54,9 +57,14 @@ import swervelib.parser.json.modules.DriveConversionFactorsJson;
 public class RobotContainer
 {
 
+  Elevator elevator = new Elevator();
+
+
+
   // Replace with CommandPS4Controller or CommandJoystick if needed
   final         EdittedController driverXbox = new EdittedController(0);
   CommandXboxController shooterController = new CommandXboxController(1);
+  CommandXboxController elevatorController =  new CommandXboxController(2);
   // The robot's subsystems and commands are defined here...
   private final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
                                                                                 "swerve/kraken"));
@@ -126,6 +134,8 @@ public class RobotContainer
    */
   public RobotContainer()
   {
+
+    Elevator elevator = new Elevator();
     // Configure the trigger bindings
     configureBindings();
     DriverStation.silenceJoystickConnectionWarning(true);
@@ -158,6 +168,7 @@ public class RobotContainer
    */
   private void configureBindings()
   {
+    elevatorController.leftTrigger().whileTrue(new goToL1(elevator));
     Command driveFieldOrientedDirectAngle      = drivebase.driveFieldOriented(driveDirectAngle);
     Command driveFieldOrientedAnglularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
     Command driveRobotOrientedAngularVelocity  = drivebase.driveFieldOriented(driveRobotOriented);
