@@ -234,6 +234,7 @@ public class RobotContainer
 
     //Example of a registered command
     NamedCommands.registerCommand("NothingCommand", Commands.none());
+    NamedCommands.registerCommand("SomeElevatorCommand", new goToL1(elevator));
 
     //gyro reset
     driverXbox.controller.x().onTrue(new InstantCommand(() -> driverXbox.setOffset(drivebase.getPose().getRotation().getDegrees() + 180)));

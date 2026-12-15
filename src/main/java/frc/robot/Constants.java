@@ -98,5 +98,7 @@ public static final double LEDWarningSeconds = 3;
     public static final double TURN_CONSTANT    = 6;
   }
 
+public static double level1 = 10;
+
 
 }

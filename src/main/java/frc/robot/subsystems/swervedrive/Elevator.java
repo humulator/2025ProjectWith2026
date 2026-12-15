@@ -23,7 +23,7 @@ public class Elevator extends SubsystemBase {
 
   public Elevator() {
     TalonFXConfiguration leftElevatorConfig = new TalonFXConfiguration();
-    //TalonFXConfiguration rightElevatorConfig = new TalonFXConfiguration();
+    TalonFXConfiguration rightElevatorConfig = new TalonFXConfiguration();
 
     leftElevatorConfig.CurrentLimits.StatorCurrentLimit = 40;
     leftElevatorConfig.CurrentLimits.SupplyCurrentLimit = 40;
@@ -49,10 +49,10 @@ public class Elevator extends SubsystemBase {
     leftElevator.getConfigurator().apply(leftElevatorConfig);
     //left elevator stuff ^^^
 
-    //rightElevatorConfig.CurrentLimits.StatorCurrentLimit = 40;
-    //rightElevatorConfig.CurrentLimits.SupplyCurrentLimit = 40;
-    //rightElevatorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
-    //rightElevatorConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+    rightElevatorConfig.CurrentLimits.StatorCurrentLimit = 40;
+    rightElevatorConfig.CurrentLimits.SupplyCurrentLimit = 40;
+    rightElevatorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+    rightElevatorConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
 
     //rightElevatorConfig.Slot0.kP = 0.1;
     //rightElevatorConfig.Slot0.kI = 0;
@@ -62,15 +62,15 @@ public class Elevator extends SubsystemBase {
     //rightElevatorConfig.Slot0.kA = 0;
     //rightElevatorConfig.Slot0.kS = 0;
     
-    //rightElevatorConfig.Voltage.PeakForwardVoltage = 10;
-    //rightElevatorConfig.Voltage.PeakReverseVoltage = -10;
+    rightElevatorConfig.Voltage.PeakForwardVoltage = 10;
+    rightElevatorConfig.Voltage.PeakReverseVoltage = -10;
 
-    //rightElevatorConfig.MotionMagic.MotionMagicAcceleration = 60;
-    //rightElevatorConfig.MotionMagic.MotionMagicJerk = 100;
+    rightElevatorConfig.MotionMagic.MotionMagicAcceleration = 60;
+    rightElevatorConfig.MotionMagic.MotionMagicJerk = 100;
 
 
-    //rightElevator.getConfigurator().apply(leftElevatorConfig);
-    //right elevator stuff ^^^ actually might not need it because it follows leftelevator :sob:
+    rightElevator.getConfigurator().apply(leftElevatorConfig);
+    //right elevator stuff ^^^ ok i was wrong
     rightElevator.setControl(new Follower(leftElevator.getDeviceID(), MotorAlignmentValue.Opposed));
   }
 
