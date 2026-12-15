@@ -10,6 +10,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 
@@ -38,6 +39,9 @@ public class Elevator extends SubsystemBase {
 
     leftElevatorConfig.Voltage.PeakForwardVoltage = 10;
     leftElevatorConfig.Voltage.PeakReverseVoltage = -10;
+    
+    leftElevatorConfig.MotionMagic.MotionMagicAcceleration = 60;
+    leftElevatorConfig.MotionMagic.MotionMagicJerk = 100;
 
     leftElevatorConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
     
@@ -60,7 +64,9 @@ public class Elevator extends SubsystemBase {
     rightElevatorConfig.Voltage.PeakForwardVoltage = 10;
     rightElevatorConfig.Voltage.PeakReverseVoltage = -10;
 
-    rightElevatorConfig.MotionMagic.MotionMagicCruiseVelocity = 60;
+    rightElevatorConfig.MotionMagic.MotionMagicAcceleration = 60;
+    rightElevatorConfig.MotionMagic.MotionMagicJerk = 100;
+
 
     rightElevator.getConfigurator().apply(leftElevatorConfig);
     //right elevator stuff ^^^
@@ -69,6 +75,7 @@ public class Elevator extends SubsystemBase {
 
   @Override
   public void periodic() {
+    SmartDashboard.putNumber("MOTOR HEIGHT: ", rightElevator.getPosition().getValueAsDouble());
     // This method will be called once per scheduler run
   }
 
