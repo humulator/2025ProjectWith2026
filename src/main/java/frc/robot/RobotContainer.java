@@ -168,7 +168,8 @@ public class RobotContainer
    */
   private void configureBindings()
   {
-    elevatorController.leftTrigger().whileTrue(new goToL1(elevator));
+    elevatorController.leftTrigger().onTrue(new goToL1(elevator));
+    elevatorController.leftBumper().onTrue(new InstantCommand(() -> elevator.goToHeight(0)));
     Command driveFieldOrientedDirectAngle      = drivebase.driveFieldOriented(driveDirectAngle);
     Command driveFieldOrientedAnglularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
     Command driveRobotOrientedAngularVelocity  = drivebase.driveFieldOriented(driveRobotOriented);
