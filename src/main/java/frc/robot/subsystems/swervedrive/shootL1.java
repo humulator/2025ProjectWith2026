@@ -8,14 +8,20 @@ import edu.wpi.first.wpilibj2.command.Command;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class shootL1 extends Command {
+  // Coral
+  Coral coral = new Coral();
+
   /** Creates a new shootL1. */
   public shootL1() {
-    // Use addRequirements() here to declare subsystem dependencies.
+    addRequirements(getRequirements()); // Ask Humza about this.
   }
 
   // Called when the command is initially scheduled.
   @Override
-  public void initialize() {}
+  public void initialize() {
+    coral.setLeftMotorVoltage(5.00);
+    coral.setRightMotorVoltage(10.00);
+  }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
@@ -23,11 +29,14 @@ public class shootL1 extends Command {
 
   // Called once the command ends or is interrupted.
   @Override
-  public void end(boolean interrupted) {}
+  public void end(boolean interrupted) {
+    coral.setLeftMotorVoltage(0.00);
+    coral.setRightMotorVoltage(0.00);
+  }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return false;
+    return !coral.getIsCoralInBot();
   }
 }

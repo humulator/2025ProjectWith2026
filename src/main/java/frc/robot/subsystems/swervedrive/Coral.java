@@ -5,16 +5,15 @@
 package frc.robot.subsystems.swervedrive;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.ControlRequest;
-import com.ctre.phoenix6.controls.DutyCycleOut;
-import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 
+import au.grapplerobotics.LaserCan;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Coral extends SubsystemBase {
-  /** Creates a new Coral. */
+  // Sensor
+  LaserCan sensor;
 
   // Motors
   TalonFX leftCoral = new TalonFX(0, "");
@@ -23,7 +22,7 @@ public class Coral extends SubsystemBase {
   TalonFXConfiguration leftCoralConfig = new TalonFXConfiguration();
   TalonFXConfiguration rightCoralConfig = new TalonFXConfiguration();
 
-  // Initialization
+  /** Creates a new Coral. */
   public Coral() {
 
     // Set motor configurations
@@ -50,11 +49,22 @@ public class Coral extends SubsystemBase {
   }
 
 
+  public boolean getIsCoralInBot() {
+    LaserCan.Measurement measurement = sensor.getMeasurement();
+    // Check if the data is valid
+    if (measurement != null && measurement.status == LaserCan.LASERCAN_STATUS_VALID_MEASUREMENT) {
+      return measurement.distance_mm < 75.0;
+    } else {
+      return false;
+    }
+  }
+
+
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
 
     // Smart Dashboard
-    SmartDashboard.putBoolean("isCoralInBot", false); // Double check if this is it???
+    SmartDashboard.putBoolean("isCoralInBot", getIsCoralInBot());
   }
 }
