@@ -69,14 +69,14 @@ public class Elevator extends SubsystemBase {
     rightElevatorConfig.MotionMagic.MotionMagicJerk = 100;
 
 
-    rightElevator.getConfigurator().apply(leftElevatorConfig);
+    rightElevator.getConfigurator().apply(rightElevatorConfig);
     //right elevator stuff ^^^ ok i was wrong
     rightElevator.setControl(new Follower(leftElevator.getDeviceID(), MotorAlignmentValue.Opposed));
   }
 
   @Override
   public void periodic() {
-    SmartDashboard.putNumber("MOTOR HEIGHT: ", rightElevator.getPosition().getValueAsDouble());
+    SmartDashboard.putNumber("ELEVATOR HEIGHT: ", rightElevator.getPosition().getValueAsDouble());
     // This method will be called once per scheduler run
   }
 
