@@ -228,7 +228,7 @@ public class RobotContainer
     driverXbox.controller.b().onTrue(new InstantCommand(() -> driverXbox.setOffset(0)));
 
     //examples, change these out for the actual commands later
-    driverXbox.controller.back().onTrue(Commands.none());
+    driverXbox.controller.back().whileTrue(drivebase.driveToPose(new Pose2d(new Translation2d(3.7,5), new Rotation2d().fromDegrees(-58))));
     shooterController.a().toggleOnTrue(Commands.none());
 
     SignalLogger.stop();
