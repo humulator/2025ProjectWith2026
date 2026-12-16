@@ -7,6 +7,7 @@ package frc.robot.subsystems.swervedrive;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 
+import au.grapplerobotics.ConfigurationFailedException;
 import au.grapplerobotics.LaserCan;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -25,6 +26,16 @@ public class Coral extends SubsystemBase {
   /** Creates a new Coral. */
   public Coral() {
 
+    // Set sensor
+    sensor = new LaserCan(0);
+    try {
+      sensor.setRangingMode(LaserCan.RangingMode.SHORT);
+      sensor.setRegionOfInterest(new LaserCan.RegionOfInterest(8, 8, 16, 16));
+      sensor.setTimingBudget(LaserCan.TimingBudget.TIMING_BUDGET_33MS);
+    } catch (ConfigurationFailedException e) {
+      System.out.println("Configuration failed! " + e);
+    }
+
     // Set motor configurations
     leftCoralConfig.Voltage.PeakForwardVoltage = 10;
     leftCoralConfig.CurrentLimits.StatorCurrentLimit = 40;
@@ -38,19 +49,17 @@ public class Coral extends SubsystemBase {
     rightCoral.getConfigurator().apply(rightCoralConfig);
   }
 
-  
   public void setLeftMotorVoltage(Double voltage) {
     leftCoral.setVoltage(voltage);
   }
-  
 
   public void setRightMotorVoltage(Double voltage) {
     rightCoral.setVoltage(voltage);
   }
 
-
   public boolean getIsCoralInBot() {
     LaserCan.Measurement measurement = sensor.getMeasurement();
+
     // Check if the data is valid
     if (measurement != null && measurement.status == LaserCan.LASERCAN_STATUS_VALID_MEASUREMENT) {
       return measurement.distance_mm < 75.0;
@@ -58,7 +67,6 @@ public class Coral extends SubsystemBase {
       return false;
     }
   }
-
 
   @Override
   public void periodic() {

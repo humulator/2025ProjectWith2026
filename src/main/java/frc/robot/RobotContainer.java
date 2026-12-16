@@ -33,8 +33,10 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.subsystems.swervedrive.Coral;
 import frc.robot.subsystems.swervedrive.EdittedController;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
+import frc.robot.subsystems.swervedrive.shootL1;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem.swervePosition;
 import frc.robot.subsystems.swervedrive.EdittedController.driveSpeedState;
 
@@ -61,6 +63,7 @@ public class RobotContainer
   private final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
                                                                                 "swerve/kraken"));
   // @2025 programmers Create the other subsystems here (Elevator, Coral) 
+  private final Coral coral = new Coral();
 
   
 
@@ -229,7 +232,7 @@ public class RobotContainer
 
     //examples, change these out for the actual commands later
     driverXbox.controller.back().onTrue(Commands.none());
-    shooterController.a().toggleOnTrue(Commands.none());
+    shooterController.leftTrigger().onTrue(new shootL1(coral)); 
 
     SignalLogger.stop();
   }
