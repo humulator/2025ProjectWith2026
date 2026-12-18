@@ -30,11 +30,14 @@ import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.Subsystem;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.subsystems.swervedrive.Coral;
 import frc.robot.subsystems.swervedrive.EdittedController;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
+import frc.robot.subsystems.swervedrive.shootL1;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem.swervePosition;
 import frc.robot.subsystems.swervedrive.EdittedController.driveSpeedState;
 
@@ -61,6 +64,7 @@ public class RobotContainer
   private final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
                                                                                 "swerve/kraken"));
   // @2025 programmers Create the other subsystems here (Elevator, Coral) 
+  private final Coral coral = new Coral();
 
   
 
@@ -220,8 +224,8 @@ public class RobotContainer
 
     // @2025 programmers 
 
-    //Example of a registered command
-    NamedCommands.registerCommand("NothingCommand", Commands.none());
+    // Named Commands
+    NamedCommands.registerCommand("shootL1", new shootL1(coral));
 
     //gyro reset
     driverXbox.controller.x().onTrue(new InstantCommand(() -> driverXbox.setOffset(drivebase.getPose().getRotation().getDegrees() + 180)));
@@ -229,7 +233,10 @@ public class RobotContainer
 
     //examples, change these out for the actual commands later
     driverXbox.controller.back().onTrue(Commands.none());
-    shooterController.a().toggleOnTrue(Commands.none());
+
+    shooterController.leftTrigger().onTrue(new shootL1(coral)); 
+    shooterController.a().onTrue(new InstantCommand(() -> coral.setBothMotorVoltage(0.00)));
+    
 
     SignalLogger.stop();
   }
