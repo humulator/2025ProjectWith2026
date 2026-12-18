@@ -30,6 +30,7 @@ import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.Subsystem;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
@@ -223,8 +224,8 @@ public class RobotContainer
 
     // @2025 programmers 
 
-    //Example of a registered command
-    NamedCommands.registerCommand("NothingCommand", Commands.none());
+    // Named Commands
+    NamedCommands.registerCommand("shootL1", new shootL1(coral));
 
     //gyro reset
     driverXbox.controller.x().onTrue(new InstantCommand(() -> driverXbox.setOffset(drivebase.getPose().getRotation().getDegrees() + 180)));
@@ -232,7 +233,10 @@ public class RobotContainer
 
     //examples, change these out for the actual commands later
     driverXbox.controller.back().onTrue(Commands.none());
+
     shooterController.leftTrigger().onTrue(new shootL1(coral)); 
+    shooterController.a().onTrue(new InstantCommand(() -> coral.setBothMotorVoltage(0.00)));
+    
 
     SignalLogger.stop();
   }

@@ -57,6 +57,11 @@ public class Coral extends SubsystemBase {
     rightCoral.setVoltage(voltage);
   }
 
+  public void setBothMotorVoltage(Double voltage) {
+    leftCoral.setVoltage(voltage);
+    rightCoral.setVoltage(voltage);
+  }
+
   public boolean getIsCoralInBot() {
     LaserCan.Measurement measurement = sensor.getMeasurement();
 
